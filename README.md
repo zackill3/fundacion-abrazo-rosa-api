@@ -10,7 +10,7 @@ publicado en Netlify.
 - Login, logout, consulta y edición del perfil.
 - Tokens Sanctum revocables.
 - Middleware de autorización para el rol `admin`.
-- Administración de usuarios y activación de cuentas.
+- Administración de múltiples cuentas, activación y cambio seguro de contraseñas.
 - Documentos PDF públicos y privados.
 - Búsqueda documental por texto, categoría, año y mes del documento.
 - Registro de visitas, clics y visualizaciones.
@@ -154,10 +154,16 @@ La actualización recibe la política aprobada y la publica para el frontend:
 | Método | Ruta | Acceso |
 | --- | --- | --- |
 | GET | `/api/admin/users` | Administrador |
+| POST | `/api/admin/users` | Administrador |
 | PATCH | `/api/admin/users/{id}` | Administrador |
 | DELETE | `/api/admin/users/{id}` | Administrador |
 | POST | `/api/analytics/events` | Público |
 | GET | `/api/admin/analytics/summary` | Administrador |
+
+La creación de una cuenta recibe `name`, `email`, `password` y
+`password_confirmation`. La actualización permite cambiar `name`, `email`,
+`is_active` o la contraseña. Cuando se modifica la contraseña o se desactiva
+una cuenta, sus tokens Sanctum se revocan.
 
 ## Pruebas
 
