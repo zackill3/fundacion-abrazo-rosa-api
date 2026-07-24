@@ -134,6 +134,21 @@ Filtros públicos:
 El campo `document_date` representa la fecha real del documento, no la fecha
 en que fue cargado.
 
+### Información institucional
+
+| Método | Ruta | Acceso |
+| --- | --- | --- |
+| GET | `/api/institutional-information` | Público |
+| PATCH | `/api/admin/institutional-information` | Administrador |
+
+La actualización recibe la política aprobada y la publica para el frontend:
+
+```json
+{
+  "data_processing_policy": "Texto aprobado de la política"
+}
+```
+
 ### Usuarios y métricas
 
 | Método | Ruta | Acceso |

@@ -4,6 +4,7 @@ use App\Http\Controllers\Api\AdminUserController;
 use App\Http\Controllers\Api\AnalyticsController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\DocumentController;
+use App\Http\Controllers\Api\InstitutionalInformationController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/health', fn () => response()->json(['status' => 'ok']));
@@ -20,6 +21,7 @@ Route::prefix('auth')->group(function () {
 });
 
 Route::get('/documents', [DocumentController::class, 'publicIndex']);
+Route::get('/institutional-information', [InstitutionalInformationController::class, 'show']);
 Route::get('/documents/{document}', [DocumentController::class, 'show']);
 Route::post('/analytics/events', [AnalyticsController::class, 'store'])->middleware('throttle:120,1');
 
@@ -35,4 +37,5 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'admin'])->group(function ()
     Route::delete('/documents/{document}', [DocumentController::class, 'destroy']);
 
     Route::get('/analytics/summary', [AnalyticsController::class, 'summary']);
+    Route::patch('/institutional-information', [InstitutionalInformationController::class, 'update']);
 });
